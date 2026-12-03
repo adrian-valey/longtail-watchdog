@@ -1,0 +1,54 @@
+{
+  "comment": "Watchlist for Longtail Watchdog. coingecko_id must be the exact CoinGecko API id (check via GET /search if unsure — 'jupiter' is a different token from JUP; the real JUP id is 'jupiter-exchange-solana'). mint is the Solana token mint address, used only for read-only on-chain verification.",
+  "rules": {
+    "active_volume_mcap_ratio": 0.5,
+    "alert_24h_change_pct": 8.0,
+    "alert_move_since_last_run_pct": 5.0,
+    "near_high_low_pct": 2.0
+  },
+  "tokens": [
+    {
+      "coingecko_id": "solana",
+      "mint": "So11111111111111111111111111111111111111112",
+      "note": "Solana native token (wrapped SOL mint for verification)",
+      "symbol": "SOL"
+    },
+    {
+      "coingecko_id": "jupiter-exchange-solana",
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "note": "Jupiter aggregator token",
+      "symbol": "JUP"
+    },
+    {
+      "coingecko_id": "raydium",
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "note": "Raydium DEX token",
+      "symbol": "RAY"
+    },
+    {
+      "coingecko_id": "pyth-network",
+      "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+      "note": "Pyth oracle token",
+      "symbol": "PYTH"
+    },
+    {
+      "coingecko_id": "bonk",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "note": "Bonk memecoin — long-tail example",
+      "symbol": "BONK"
+    },
+    {
+      "coingecko_id": "usd-coin",
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "note": "USDC on Solana — stablecoin control: should almost never alert",
+      "symbol": "USDC"
+    }
+  ],
+  "watch_wallets": [
+    {
+      "address": "85WnUKe8bkLAHvXWRQGzRTk564QubZXNP6K2W3yjJ9zy",
+      "label": "Vale's agent wallet (make.fun payouts)",
+      "note": "Public address only. Read-only balance check; no private key anywhere in this project."
+    }
+  ]
+}
