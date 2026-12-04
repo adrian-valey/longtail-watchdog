@@ -33,6 +33,23 @@ A rule-based monitoring agent you run on any computer:
 On 3 Dec 2026 it caught a real market-wide drop in its very first run:
 SOL −9.2%, JUP −10.0%, RAY −8.3%, PYTH −9.2% in 24h.
 
+## Screenshots
+
+From the 3 Dec 2026 run — the dashboard the agent writes every run
+(`dashboard.html`) and the briefing (`report.md`).
+
+**Dashboard — alerts and watchlist**
+
+![Dashboard alerts and watchlist](screenshots/dashboard-alerts.png)
+
+**Dashboard — Solana on-chain verification**
+
+![Dashboard on-chain verification](screenshots/dashboard-onchain.png)
+
+**Briefing (`report.md`)**
+
+![Briefing report](screenshots/report-briefing.png)
+
 ## Run it (2 minutes, free, no account)
 
 ```bash
