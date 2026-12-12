@@ -149,8 +149,27 @@ def main():
         time.sleep(15)  # respect the keyless ~5 calls/min shared pool
         trending = cg_get("/search/trending")
 
-    prev = load_json(STATE_FILE, {}).get("prices", {})
+    prev_state = load_json(STATE_FILE, {})
+    prev = prev_state.get("prices", {})
+    # A baseline from days ago is not a "move since last run" signal:
+    # comparing against it would fire stale alerts (e.g. first run after
+    # a week away). Only compare when the last run is within 48h;
+    # otherwise reset the baseline silently and say so once.
+    prev_fresh = False
+    prev_age_h = None
+    try:
+        prev_dt = datetime.fromisoformat(prev_state.get("updated", ""))
+        prev_age_h = (datetime.now(timezone.utc) - prev_dt).total_seconds() / 3600
+        prev_fresh = 0 <= prev_age_h <= 48
+    except (ValueError, TypeError):
+        prev_fresh = False
     alerts, notes, rows = [], [], []
+    if prev and not prev_fresh:
+        age = f"{prev_age_h:.0f}h" if prev_age_h is not None else "unknown age"
+        notes.append(
+            f"Baseline reset: previous run was {age} ago (>48h), so "
+            "since-last-run alerts were skipped this run to avoid stale "
+            "signals. 24h alerts still apply.")
 
     for t in tokens:
         m = by_id.get(t["coingecko_id"])
@@ -171,7 +190,7 @@ def main():
             alerts.append(
                 f"{t['symbol']} 24h {chg24:+.1f}% (price ${price:,.6g}) "
                 f"— exceeds ±{rules['alert_24h_change_pct']:.0f}% threshold.")
-        if t["coingecko_id"] in prev:
+        if prev_fresh and t["coingecko_id"] in prev:
             last = prev[t["coingecko_id"]]
             if last:
                 move = (price - last) / last * 100
